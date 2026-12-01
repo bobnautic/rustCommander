@@ -11,6 +11,6 @@
     "ui:build": "npm --prefix ui run build"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.9.0"
+    "@tauri-apps/cli": "^2.12.6"
   }
 }
