@@ -760,7 +760,10 @@ impl Conn {
                     e.size = n as u64;
                     if shared.info().feat.mdtm {
                         match self.ftp.mdtm(path).await {
-                            Ok(t) => e.modified = Some(t.and_utc().timestamp()),
+                            Ok(t) => {
+                                // MDTM is always UTC (RFC 3659).
+                                e.modified = jiff::tz::Offset::UTC.to_timestamp(t).ok().map(|ts| ts.as_second());
+                            }
                             Err(err) if is_fatal(&err) => return Err(self.fail(err, path)),
                             Err(_) => {}
                         }
