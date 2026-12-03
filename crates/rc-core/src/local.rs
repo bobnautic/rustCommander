@@ -376,7 +376,11 @@ impl Vfs for LocalVfs {
         let p = path.to_string();
         tokio::task::spawn_blocking(move || {
             let ft = filetime::FileTime::from_unix_time(mtime, 0);
-            filetime::set_file_mtime(&native, ft).map_err(|e| Error::io_at(e, &p))
+            // `std::fs::set_times` would replace this, but it is newer than our
+            // MSRV and filetime also handles directories on all platforms.
+            #[allow(deprecated)]
+            let res = filetime::set_file_mtime(&native, ft);
+            res.map_err(|e| Error::io_at(e, &p))
         })
         .await?
     }
