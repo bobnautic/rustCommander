@@ -56,7 +56,7 @@ trash = "5"
 reqwest = { workspace = true, features = ["socks"] }
 rustls.workspace = true
 tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
-russh = { version = "0.65", default-features = false, features = ["flate2", "ring", "rsa"], optional = true }
+russh = { version = "0.66", default-features = false, features = ["flate2", "ring", "rsa"], optional = true }
 russh-sftp = { version = "3.0.1", optional = true }
 
 # TLS (ftp, cloud)
