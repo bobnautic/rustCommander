@@ -82,7 +82,7 @@ impl CertTrust {
     /// A rustls client configuration (ring provider) that verifies through this trust store.
     pub fn client_config(self: &Arc<Self>) -> Result<ClientConfig> {
         install_default_provider();
-        let provider = Arc::new(rustls::crypto::ring::default_provider());
+        let provider = Arc::new(crate::tls_provider());
         let webpki = WebPkiServerVerifier::builder_with_provider(root_store(), provider.clone()).build().ok();
         let verifier = TofuVerifier { webpki, provider: provider.clone(), trust: self.clone() };
         let config = ClientConfig::builder_with_provider(provider)
@@ -168,7 +168,7 @@ impl CertTrust {
 pub(crate) fn install_default_provider() {
     static ONCE: OnceLock<()> = OnceLock::new();
     ONCE.get_or_init(|| {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = crate::tls_provider().install_default();
     });
 }
 

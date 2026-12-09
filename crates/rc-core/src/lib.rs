@@ -41,7 +41,15 @@ pub use vfs::*;
 /// Install ring as the process-wide rustls crypto provider. HTTP clients (reqwest is built
 /// without a provider) need it; call once at startup. Repeated calls are harmless.
 pub fn init_tls() {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = tls_provider().install_default();
+}
+
+/// The rustls crypto provider used everywhere: ring. rustls 0.23.48 marks the ring provider as
+/// deprecated because it has no post-quantum key exchange; it stays supported in the 0.23
+/// series. Moving to aws-lc-rs is a separate decision (needs cmake/NASM on the build machines).
+#[allow(deprecated)]
+pub fn tls_provider() -> rustls::crypto::CryptoProvider {
+    rustls::crypto::ring::default_provider()
 }
 
 /// Version of Rust Commander.
