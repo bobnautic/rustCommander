@@ -84,7 +84,7 @@ fn client(
     pinned: Option<String>,
     timeout: Duration,
 ) -> Result<(reqwest::Client, Arc<PinnedVerifier>, Arc<rustls::ClientConfig>)> {
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    let provider = Arc::new(crate::tls_provider());
     let verifier = Arc::new(PinnedVerifier { pinned, seen: Mutex::new(None), provider: provider.clone() });
     let config = rustls::ClientConfig::builder_with_provider(provider)
         .with_safe_default_protocol_versions()

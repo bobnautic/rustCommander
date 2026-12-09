@@ -56,7 +56,13 @@ trash = "5"
 reqwest = { workspace = true, features = ["socks"] }
 rustls.workspace = true
 tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
-russh = { version = "0.65", default-features = false, features = ["flate2", "ring", "rsa"], optional = true }
+russh = { version = "0.66", default-features = false, features = [
+    "flate2", "ring",
+    # russh 0.66 puts the algorithms behind features; these are the ones 0.65 always built.
+    "cipher-aes-cbc", "cipher-aes-ctr", "cipher-aes-gcm",
+    "kex-dh", "kex-ecdh", "kex-mlkem", "kex-mlkem-nistp",
+    "key-ecdsa", "key-mldsa", "key-rsa", "key-encryption", "hash-sha1",
+], optional = true }
 russh-sftp = { version = "3.0.1", optional = true }
 
 # TLS (ftp, cloud)

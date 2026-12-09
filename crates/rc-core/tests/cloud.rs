@@ -34,7 +34,7 @@ use rc_core::{Error, FileKind, KnownHosts, Protocol, SiteConfig, Vfs, WriteOptio
 
 fn env(var: &str) -> Option<String> {
     init_tracing();
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rc_core::tls_provider().install_default();
     std::env::var(var).ok().filter(|v| !v.is_empty())
 }
 

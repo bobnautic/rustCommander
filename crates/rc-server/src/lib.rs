@@ -51,7 +51,7 @@ impl WebServer {
 }
 
 fn install_crypto_provider() {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rc_core::tls_provider().install_default();
 }
 
 #[async_trait]

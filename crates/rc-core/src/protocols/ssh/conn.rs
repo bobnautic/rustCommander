@@ -261,7 +261,14 @@ impl client::Handler for ClientHandler {
         let mut algs = vec![
             ("Key exchange".to_string(), names.kex.as_ref().to_string()),
             ("Host key algorithm".to_string(), names.key.as_str().to_string()),
-            ("Cipher".to_string(), names.cipher.as_ref().to_string()),
+            ("Cipher".to_string(), {
+                let (c, s) = (names.client_cipher.as_ref(), names.server_cipher.as_ref());
+                if c == s {
+                    c.to_string()
+                } else {
+                    format!("{c} / {s}")
+                }
+            }),
         ];
         let (cmac, smac) = (mac(&names.client_mac), mac(&names.server_mac));
         if cmac != "none" || smac != "none" {
