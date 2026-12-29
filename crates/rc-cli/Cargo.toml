@@ -21,7 +21,7 @@ tracing.workspace = true
 anyhow.workspace = true
 clap.workspace = true
 chrono.workspace = true
-rpassword = "7"
+rpassword = "8"
 
 [dev-dependencies]
 tempfile = "3"
