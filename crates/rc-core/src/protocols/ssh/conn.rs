@@ -324,17 +324,16 @@ fn client_config(site: &SiteConfig) -> client::Config {
     } else {
         preferred.compression = std::borrow::Cow::Borrowed(&[russh::compression::NONE]);
     }
-    client::Config {
-        client_id: SshId::Standard(format!("SSH-2.0-RustCommander_{}", crate::VERSION).into()),
-        keepalive_interval: (site.keepalive_secs > 0).then(|| Duration::from_secs(site.keepalive_secs as u64)),
-        keepalive_max: 3,
-        window_size: WINDOW_SIZE,
-        maximum_packet_size: MAX_PACKET_SIZE,
-        channel_buffer_size: CHANNEL_BUFFER,
-        preferred,
-        nodelay: true,
-        ..Default::default()
-    }
+    let mut config = client::Config::default();
+    config.client_id = SshId::Standard(format!("SSH-2.0-RustCommander_{}", crate::VERSION).into());
+    config.keepalive_interval = (site.keepalive_secs > 0).then(|| Duration::from_secs(site.keepalive_secs as u64));
+    config.keepalive_max = 3;
+    config.window_size = WINDOW_SIZE;
+    config.maximum_packet_size = MAX_PACKET_SIZE;
+    config.channel_buffer_size = CHANNEL_BUFFER;
+    config.preferred = preferred;
+    config.nodelay = true;
+    config
 }
 
 /// An authenticated SSH connection.
